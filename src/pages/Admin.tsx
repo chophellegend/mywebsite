@@ -2,8 +2,21 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { api } from '../services/api';
 
-const Admin = ({ onProjectAdded }) => {
-  const [formData, setFormData] = useState({
+interface ProjectFormData {
+  title: string;
+  description: string;
+  tech: string;
+  image: string;
+  github: string;
+  live: string;
+}
+
+interface AdminProps {
+  onProjectAdded?: () => void;
+}
+
+function Admin({ onProjectAdded }: AdminProps) {
+  const [formData, setFormData] = useState<ProjectFormData>({
     title: '',
     description: '',
     tech: '',
@@ -12,13 +25,13 @@ const Admin = ({ onProjectAdded }) => {
     live: ''
   });
 
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const techArray = formData.tech.split(',').map(t => t.trim());
+    const techArray = formData.tech.split(',').map((t: string) => t.trim());
     const newProject = { ...formData, tech: techArray };
     
     try {
@@ -114,6 +127,6 @@ const Admin = ({ onProjectAdded }) => {
       </motion.form>
     </div>
   );
-};
+}
 
 export default Admin;

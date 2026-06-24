@@ -2,22 +2,28 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { api } from '../services/api';
 
-const Contact = () => {
-  const [formData, setFormData] = useState({
+interface ContactFormData {
+  name: string;
+  email: string;
+  message: string;
+}
+
+function Contact() {
+  const [formData, setFormData] = useState<ContactFormData>({
     name: '',
     email: '',
     message: ''
   });
-  const [status, setStatus] = useState('');
+  const [status, setStatus] = useState<string>('');
 
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     try {
-      const response = await api.sendMessage(formData);
+      await api.sendMessage(formData);
       setStatus('✅ Message sent successfully!');
       setFormData({ name: '', email: '', message: '' });
       setTimeout(() => setStatus(''), 5000);
@@ -72,6 +78,6 @@ const Contact = () => {
       </motion.form>
     </div>
   );
-};
+}
 
 export default Contact;

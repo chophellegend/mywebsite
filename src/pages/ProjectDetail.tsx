@@ -1,16 +1,30 @@
 import { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { api } from '../services/api';
 import { FaGithub, FaExternalLinkAlt, FaArrowLeft } from 'react-icons/fa';
 
-const ProjectDetail = () => {
-  const { id } = useParams();
-  const [project, setProject] = useState(null);
-  const [loading, setLoading] = useState(true);
+interface Project {
+  id: number;
+  title: string;
+  description: string;
+  tech: string[];
+  image: string;
+  github: string;
+  live: string;
+}
+
+interface Params {
+  id: string;
+}
+
+function ProjectDetail() {
+  const { id } = useParams<Params>();
+  const [project, setProject] = useState<Project | null>(null);
+  const [loading, setLoading] = useState<boolean>(true);
 
   useEffect(() => {
-    const fetchProject = async () => {
+    async function fetchProject() {
+      if (!id) return;
       try {
         const response = await api.getProject(parseInt(id));
         setProject(response.data);
@@ -19,7 +33,7 @@ const ProjectDetail = () => {
         console.error('Error fetching project:', error);
         setLoading(false);
       }
-    };
+    }
     fetchProject();
   }, [id]);
 
@@ -37,11 +51,7 @@ const ProjectDetail = () => {
   }
 
   return (
-    <motion.div 
-      className="project-detail"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-    >
+    <div className="project-detail">
       <Link to="/projects" className="back-btn">
         <FaArrowLeft /> Back to Projects
       </Link>
@@ -57,7 +67,7 @@ const ProjectDetail = () => {
         <div className="detail-tech">
           <h3>Technologies Used:</h3>
           <div className="tech-tags">
-            {project.tech.map(tech => (
+            {project.tech && project.tech.map((tech: string) => (
               <span key={tech} className="tech-tag">{tech}</span>
             ))}
           </div>
@@ -72,8 +82,8 @@ const ProjectDetail = () => {
           </a>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
-};
+}
 
 export default ProjectDetail;
