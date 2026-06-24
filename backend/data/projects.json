@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "title": "E-Commerce Platform",
+    "github": "https://github.com/chophellegend/ecommerce",
+    "live": "https://ecommerce-demo.com"
+  },
+  {
+    "id": 2,
+    "title": "Weather Dashboard",
+    "github": "https://github.com/chophellegend/weather",
+    "live": "https://weather-demo.com"
+  },
+  {
+    "id": 3,
+    "title": "Task Manager",
+    "github": "https://github.com/chophellegend/tasks",
+    "live": "https://tasks-demo.com"
+  }
+]
